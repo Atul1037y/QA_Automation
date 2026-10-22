@@ -1,6 +1,13 @@
 from __future__ import annotations
 
+import subprocess
 from collections.abc import Iterator
+from pathlib import Path
+
+_ROOT = Path(__file__).resolve().parents[1]
+if not (_ROOT / "src/physical_ai_pipeline/proto_gen/physical_ai_pb2.py").is_file():
+    # Fresh clone: generated protobuf modules are not committed.
+    subprocess.run(["bash", str(_ROOT / "scripts/compile_proto.sh")], check=True)
 
 import numpy as np
 import pytest
@@ -34,7 +41,6 @@ def frames(scene: SceneGenerator, count: int) -> list[np.ndarray]:
 
 
 from dataclasses import dataclass  # noqa: E402
-from pathlib import Path  # noqa: E402
 from typing import Any  # noqa: E402
 
 from physical_ai_pipeline.audit import MemoryAuditSink  # noqa: E402

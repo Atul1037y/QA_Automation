@@ -58,3 +58,6 @@ known-first-party = ["physical_ai_pipeline", "conftest"]
 [[tool.mypy.overrides]]
 module = ["physical_ai_pipeline.proto_gen.*"]
 ignore_errors = true
+
+[tool.ruff.lint.per-file-ignores]
+"tests/conftest.py" = ["E402"]
